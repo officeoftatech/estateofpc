@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>estateofpc — Estate Planning Attorneys</title>
-<meta name="description" content="Boutique estate planning practice in Lagos. Wills, trusts, probate, and legacy planning, considered carefully." />
+<title>EstateofP&C — Family Office | Preserving Legacy, Building Futures</title>
+<meta name="description" content="EstateofP&C Family Office — honoring the legacy of Peter & Charity Ukpaka through wealth management, estate planning, and family governance." />
 
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
 <script>
   tailwind.config = {
@@ -20,12 +20,14 @@
           serif: ['Fraunces', 'Georgia', 'serif'],
         },
         colors: {
-          bg: '#f6f1e7',
-          fg: '#241e18',
-          muted: '#f0e9dc',
-          mutedfg: '#6b6157',
-          border: '#dcd2c0',
-          accent: '#8a5a3b',
+          bg: '#f7faff',
+          fg: '#0b1d3a',
+          muted: '#e6efff',
+          mutedfg: '#4a5b7a',
+          border: '#c9d8f2',
+          accent: '#facc15',
+          accentDeep: '#1d4ed8',
+          gold: '#fde047',
         },
       },
     },
@@ -33,12 +35,14 @@
 </script>
 
 <style>
-  body { font-family: 'Inter', system-ui, sans-serif; background: #f6f1e7; color: #241e18; -webkit-font-smoothing: antialiased; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: #f7faff; color: #0b1d3a; -webkit-font-smoothing: antialiased; }
   h1,h2,h3,h4,.font-serif { font-family: 'Fraunces', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
-  .eyebrow { text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.72rem; color: #6b6157; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.72rem; color: #1d4ed8; font-weight: 600; }
   .container-tight { max-width: 72rem; margin-left: auto; margin-right: auto; padding-left: 1.5rem; padding-right: 1.5rem; }
   @media (min-width: 768px) { .container-tight { padding-left: 2.5rem; padding-right: 2.5rem; } }
-  .ph { background: linear-gradient(135deg,#e7dcc6,#cdbfa3); }
+  .ph-gold { background: linear-gradient(135deg,#1d4ed8 0%,#1e3a8a 50%,#facc15 100%); }
+  .ph-soft { background: linear-gradient(135deg,#dbeafe,#facc15); }
+  html { scroll-behavior: smooth; }
 </style>
 </head>
 <body>
@@ -48,8 +52,7 @@
 {
   "imports": {
     "react": "https://esm.sh/react@18.3.1",
-    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
-    "react-router-dom": "https://esm.sh/react-router-dom@6.26.2?deps=react@18.3.1,react-dom@18.3.1"
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client"
   }
 }
 </script>
@@ -57,201 +60,128 @@
 <script type="module">
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { HashRouter, Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
 
 const h = React.createElement;
 
-const links = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/services', label: 'Services' },
-  { to: '/contact', label: 'Contact' },
+const navLinks = [
+  { href: '#about', label: 'About' },
+  { href: '#legacy', label: 'Legacy' },
+  { href: '#services', label: 'Services' },
+  { href: '#contact', label: 'Contact' },
 ];
 
 function Header() {
   const [open, setOpen] = useState(false);
-  return h('header', { className: 'sticky top-0 z-40 bg-bg/80 backdrop-blur-md border-b border-border' },
+  return h('header', { className: 'sticky top-0 z-40 bg-bg/85 backdrop-blur-md border-b border-border' },
     h('div', { className: 'container-tight flex items-center justify-between h-16' },
-      h(Link, { to: '/', className: 'font-serif text-xl tracking-tight' },
-        'estate', h('span', { className: 'text-accent' }, 'of'), 'pc'),
+      h('a', { href: '#top', className: 'font-serif text-xl tracking-tight' },
+        'Estateof', h('span', { className: 'text-accentDeep font-medium' }, 'P&C')),
       h('nav', { className: 'hidden md:flex items-center gap-10' },
-        links.map(l => h(NavLink, {
-          key: l.to, to: l.to, end: l.to === '/',
-          className: ({ isActive }) => `text-sm transition-colors ${isActive ? 'text-fg' : 'text-mutedfg hover:text-fg'}`
-        }, l.label))),
-      h(Link, { to: '/contact', className: 'hidden md:inline-flex text-sm border-b border-fg pb-0.5 hover:text-accent hover:border-accent transition-colors' }, 'Schedule a consultation'),
+        navLinks.map(l => h('a', { key: l.href, href: l.href,
+          className: 'text-sm text-mutedfg hover:text-accentDeep transition-colors' }, l.label))),
+      h('a', { href: '#contact', className: 'hidden md:inline-flex text-sm bg-accent text-fg px-4 py-2 hover:bg-accentDeep hover:text-bg transition-colors font-medium' }, 'Get in touch'),
       h('button', { 'aria-label': 'Toggle menu', className: 'md:hidden p-2', onClick: () => setOpen(o => !o) }, open ? '✕' : '☰')
     ),
     open && h('div', { className: 'md:hidden border-t border-border bg-bg' },
       h('nav', { className: 'container-tight py-4 flex flex-col gap-3' },
-        links.map(l => h(NavLink, {
-          key: l.to, to: l.to, end: l.to === '/', onClick: () => setOpen(false),
-          className: ({ isActive }) => `text-sm py-1 ${isActive ? 'text-fg' : 'text-mutedfg'}`
-        }, l.label)),
-        h(Link, { to: '/contact', onClick: () => setOpen(false), className: 'text-sm pt-2 border-t border-border mt-2 text-accent' }, 'Schedule a consultation →')
+        navLinks.map(l => h('a', { key: l.href, href: l.href, onClick: () => setOpen(false),
+          className: 'text-sm py-1 text-mutedfg hover:text-accentDeep' }, l.label)),
+        h('a', { href: '#contact', onClick: () => setOpen(false), className: 'text-sm pt-2 border-t border-border mt-2 text-accentDeep font-medium' }, 'Get in touch →')
       )
     )
   );
 }
 
-function Footer() {
-  return h('footer', { className: 'mt-32 border-t border-border bg-muted/60' },
-    h('div', { className: 'container-tight py-16 grid gap-12 md:grid-cols-4' },
-      h('div', { className: 'md:col-span-2' },
-        h('div', { className: 'font-serif text-2xl' }, 'estate', h('span', { className: 'text-accent' }, 'of'), 'pc'),
-        h('p', { className: 'mt-4 text-sm text-mutedfg max-w-sm leading-relaxed' },
-          'A modern estate planning practice. Thoughtful counsel for the things, and the people, that outlast us.')),
-      h('div', null,
-        h('div', { className: 'eyebrow mb-4' }, 'Practice'),
-        h('ul', { className: 'space-y-2 text-sm' },
-          ['Wills & Trusts','Probate','Power of Attorney','Legacy Planning'].map(t =>
-            h('li', { key: t }, h(Link, { to: '/services', className: 'hover:text-accent' }, t))))),
-      h('div', null,
-        h('div', { className: 'eyebrow mb-4' }, 'Office'),
-        h('ul', { className: 'space-y-2 text-sm text-mutedfg' },
-          h('li', null, '8A Elsie Femi Pearson'),
-          h('li', null, 'Victoria Island, Lagos'),
-          h('li', { className: 'pt-2 text-fg' }, '+234 (0) 800 000 0000'),
-          h('li', null, 'hello@estateofpc.com')))
-    ),
-    h('div', { className: 'border-t border-border' },
-      h('div', { className: 'container-tight py-6 flex flex-col md:flex-row justify-between text-xs text-mutedfg gap-2' },
-        h('span', null, `© ${new Date().getFullYear()} estateofpc`),
-        h('span', null, 'Attorney advertising. Prior results do not guarantee similar outcomes.')))
-  );
+function Hero() {
+  return h('section', { id: 'top', className: 'container-tight pt-16 md:pt-28 pb-20 md:pb-32' },
+    h('div', { className: 'grid md:grid-cols-12 gap-10 items-end' },
+      h('div', { className: 'md:col-span-7' },
+        h('div', { className: 'eyebrow mb-6' }, 'Preserving Legacy, Building Futures'),
+        h('h1', { className: 'text-5xl md:text-7xl leading-[1.02]' },
+          'Estateof', h('span', { className: 'text-accentDeep' }, 'P&C'), h('br'),
+          h('em', { className: 'italic font-light text-accent' }, 'Family Office')),
+        h('p', { className: 'mt-8 max-w-xl text-base md:text-lg text-mutedfg leading-relaxed' },
+          'Honoring the remarkable legacy of Peter & Charity Ukpaka through thoughtful stewardship, strategic management, and enduring family values.'),
+        h('div', { className: 'mt-10 flex flex-wrap items-center gap-6' },
+          h('a', { href: '#contact', className: 'inline-flex items-center gap-2 bg-accent text-fg px-6 py-3 text-sm font-medium hover:bg-accentDeep hover:text-bg transition-colors' }, 'Get In Touch ↗'),
+          h('a', { href: '#services', className: 'text-sm border-b border-fg pb-0.5 hover:text-accentDeep hover:border-accentDeep' }, 'Explore services'))),
+      h('div', { className: 'md:col-span-5' },
+        h('div', { className: 'ph-gold w-full aspect-[4/5] flex items-center justify-center' },
+          h('div', { className: 'text-bg font-serif text-7xl md:text-8xl tracking-tight opacity-90' }, 'P&C')))));
 }
 
-function Layout({ children }) {
-  const { pathname } = useLocation();
-  React.useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
-  return h('div', { className: 'min-h-screen flex flex-col' },
-    h(Header), h('main', { className: 'flex-1' }, children), h(Footer));
-}
-
-const homeServices = [
-  { n: '01', title: 'Wills & Trusts', body: 'Clear, current documents that reflect who and what you care for today.' },
-  { n: '02', title: 'Probate & Administration', body: 'Quiet, capable guidance through court processes after a loss.' },
-  { n: '03', title: 'Power of Attorney', body: 'Decision-making authority assigned with care, before it is needed.' },
-  { n: '04', title: 'Legacy Planning', body: 'Structures for charitable giving, succession, and generational wealth.' },
-];
-
-function Home() {
-  return h(React.Fragment, null,
-    h('section', { className: 'container-tight pt-16 md:pt-28 pb-20 md:pb-32' },
-      h('div', { className: 'grid md:grid-cols-12 gap-10 items-end' },
-        h('div', { className: 'md:col-span-7' },
-          h('div', { className: 'eyebrow mb-6' }, 'estateofpc'),
-          h('h1', { className: 'text-5xl md:text-7xl leading-[1.02]' },
-            'The plans we make', h('br'),
-            h('em', { className: 'italic text-accent font-light' }, 'for those'), ' we leave.'),
-          h('p', { className: 'mt-8 max-w-xl text-base md:text-lg text-mutedfg leading-relaxed' },
-            'A boutique estate planning practice helping individuals and families put their affairs in good, lasting order — with the patience and discretion the work deserves.'),
-          h('div', { className: 'mt-10 flex flex-wrap items-center gap-6' },
-            h(Link, { to: '/contact', className: 'inline-flex items-center gap-2 bg-fg text-bg px-6 py-3 text-sm hover:bg-accent transition-colors' }, 'Begin your plan ↗'),
-            h(Link, { to: '/services', className: 'text-sm border-b border-fg pb-0.5 hover:text-accent hover:border-accent' }, 'Explore services'))),
-        h('div', { className: 'md:col-span-5' },
-          h('div', { className: 'ph w-full aspect-[4/5]' })))),
-    h('section', { className: 'border-y border-border bg-muted/60' },
-      h('div', { className: 'container-tight py-20 md:py-28 grid md:grid-cols-12 gap-10' },
-        h('div', { className: 'md:col-span-4 eyebrow' }, 'A practice, not a transaction'),
-        h('p', { className: 'md:col-span-8 font-serif text-2xl md:text-4xl leading-snug' },
-          'Estate planning is the rare kind of legal work that asks you to think carefully about love, time and consequence. We sit with the conversation for as long as it takes.'))),
-    h('section', { className: 'container-tight py-24 md:py-32' },
-      h('div', { className: 'flex items-end justify-between mb-16' },
-        h('div', null,
-          h('div', { className: 'eyebrow mb-4' }, 'What we do'),
-          h('h2', { className: 'text-4xl md:text-5xl' }, 'Services')),
-        h(Link, { to: '/services', className: 'hidden md:inline-flex text-sm border-b border-fg pb-0.5 hover:text-accent hover:border-accent' }, 'View all')),
-      h('div', { className: 'grid md:grid-cols-2 gap-px bg-border border border-border' },
-        homeServices.map(s => h('article', { key: s.n, className: 'bg-bg p-8 md:p-12 group' },
-          h('div', { className: 'flex items-start justify-between mb-8' },
-            h('span', { className: 'eyebrow' }, s.n),
-            h('span', { className: 'text-mutedfg group-hover:text-accent transition-colors' }, '↗')),
-          h('h3', { className: 'font-serif text-2xl md:text-3xl mb-3' }, s.title),
-          h('p', { className: 'text-mutedfg leading-relaxed' }, s.body))))),
-    h('section', { className: 'container-tight grid md:grid-cols-12 gap-10 pb-24 md:pb-32' },
-      h('div', { className: 'md:col-span-7' }, h('div', { className: 'ph w-full aspect-[16/11]' })),
-      h('div', { className: 'md:col-span-5 flex flex-col justify-center' },
-        h('div', { className: 'eyebrow mb-4' }, 'Why we exist'),
-        h('h3', { className: 'font-serif text-3xl md:text-4xl leading-tight' }, 'Good plans free people to live unencumbered.'),
-        h('p', { className: 'mt-6 text-mutedfg leading-relaxed' },
-          'We believe a well-considered estate plan is one of the most generous things you can leave behind — a quiet form of care that arrives long after you have stopped speaking.'))),
-    h('section', { className: 'container-tight pb-24 md:pb-32' },
-      h('div', { className: 'relative overflow-hidden ph w-full aspect-[21/9] flex items-center' },
-        h('div', { className: 'absolute inset-0 bg-fg/30' }),
-        h('div', { className: 'container-tight relative' },
-          h('div', { className: 'max-w-lg text-bg' },
-            h('h3', { className: 'font-serif text-3xl md:text-5xl leading-tight' }, 'Begin a conversation.'),
-            h('p', { className: 'mt-4 text-bg/85' }, 'An initial consultation is unhurried, confidential, and at no cost.'),
-            h(Link, { to: '/contact', className: 'mt-8 inline-flex items-center gap-2 bg-bg text-fg px-6 py-3 text-sm hover:bg-accent hover:text-bg transition-colors' }, 'Schedule yours ↗')))))
-  );
-}
-
-const principles = [
-  { t: 'Patience', b: 'We move at the pace of the conversation, not the calendar.' },
-  { t: 'Discretion', b: 'What is discussed in our office stays there — fully and always.' },
-  { t: 'Plain language', b: 'We translate the law into the words your family will use.' },
+const aboutPillars = [
+  { t: 'Trusted Stewardship', b: 'Safeguarding family wealth with integrity and prudent management practices.' },
+  { t: 'Family First', b: 'Centered on family values and ensuring continuity for future generations.' },
+  { t: 'Strategic Growth', b: 'Building sustainable wealth through informed investment strategies.' },
 ];
 
 function About() {
-  return h(React.Fragment, null,
-    h('section', { className: 'container-tight pt-20 md:pt-28 pb-16' },
-      h('div', { className: 'eyebrow mb-6' }, 'About the practice'),
-      h('h1', { className: 'text-5xl md:text-7xl leading-[1.02] max-w-4xl' },
-        'A small firm,', h('br'), 'by deliberate ', h('em', { className: 'italic text-accent' }, 'design'), '.'),
-      h('p', { className: 'mt-10 max-w-2xl text-lg text-mutedfg leading-relaxed' },
-        'estateofpc was founded on a simple idea: that estate work, done well, cannot be rushed. We keep our caseload modest so each family receives considered attention from the lawyers whose names are on the door.')),
-    h('section', { className: 'container-tight pb-24' },
-      h('div', { className: 'ph w-full aspect-[21/9]' })),
-    h('section', { className: 'container-tight pb-24 md:pb-32 grid md:grid-cols-12 gap-10' },
-      h('div', { className: 'md:col-span-4 eyebrow' }, 'Principles'),
-      h('div', { className: 'md:col-span-8 grid gap-px bg-border border border-border' },
-        principles.map(p => h('div', { key: p.t, className: 'bg-bg p-8 md:p-10' },
-          h('h3', { className: 'font-serif text-2xl mb-2' }, p.t),
-          h('p', { className: 'text-mutedfg leading-relaxed' }, p.b))))),
-    h('section', { className: 'border-y border-border bg-muted/60' },
-      h('div', { className: 'container-tight py-20 md:py-28 grid md:grid-cols-2 gap-12' },
-        h('div', null,
-          h('div', { className: 'eyebrow mb-4' }, 'Margaret Pemberton, J.D.'),
-          h('h3', { className: 'font-serif text-3xl md:text-4xl mb-4' }, 'Managing Partner'),
-          h('p', { className: 'text-mutedfg leading-relaxed' },
-            'Twenty years in trusts and estates. Margaret writes and lectures regularly on intergenerational wealth and charitable giving structures.')),
-        h('div', null,
-          h('div', { className: 'eyebrow mb-4' }, 'Jonathan Cole, J.D., LL.M.'),
-          h('h3', { className: 'font-serif text-3xl md:text-4xl mb-4' }, 'Partner'),
-          h('p', { className: 'text-mutedfg leading-relaxed' },
-            'A tax-trained estates attorney with a quiet courtroom presence. Jonathan handles the firm probate matters and complex succession planning for family-owned businesses.'))))
-  );
+  return h('section', { id: 'about', className: 'border-y border-border bg-muted/60' },
+    h('div', { className: 'container-tight py-20 md:py-28' },
+      h('div', { className: 'grid md:grid-cols-12 gap-10 mb-16' },
+        h('div', { className: 'md:col-span-4 eyebrow' }, 'About Our Family Office'),
+        h('p', { className: 'md:col-span-8 font-serif text-2xl md:text-4xl leading-snug' },
+          'EstateofP&C is a newly established family office dedicated to preserving and growing the legacy built by ',
+          h('em', { className: 'italic text-accentDeep' }, 'Peter & Charity Ukpaka'),
+          ' — comprehensive wealth management and strategic guidance, rooted in family values and long-term vision.')),
+      h('div', { className: 'grid md:grid-cols-3 gap-px bg-border border border-border' },
+        aboutPillars.map(p => h('div', { key: p.t, className: 'bg-bg p-8 md:p-10' },
+          h('div', { className: 'h-10 w-10 rounded-full bg-accent mb-6 flex items-center justify-center text-fg font-serif text-lg' }, '✦'),
+          h('h3', { className: 'font-serif text-2xl mb-3' }, p.t),
+          h('p', { className: 'text-mutedfg leading-relaxed text-sm' }, p.b))))));
+}
+
+function Legacy() {
+  return h('section', { id: 'legacy', className: 'container-tight py-24 md:py-32' },
+    h('div', { className: 'grid md:grid-cols-12 gap-12 items-start' },
+      h('div', { className: 'md:col-span-5' },
+        h('div', { className: 'eyebrow mb-6' }, 'Legacy Background'),
+        h('div', { className: 'ph-soft w-full aspect-[4/5] flex flex-col items-center justify-center p-8 text-center' },
+          h('span', { className: 'eyebrow mb-4' }, 'In Loving Memory'),
+          h('div', { className: 'font-serif text-3xl md:text-4xl text-fg leading-tight' }, 'Peter & Charity', h('br'), h('em', { className: 'italic text-accentDeep' }, 'Ukpaka')))),
+      h('div', { className: 'md:col-span-7' },
+        h('h2', { className: 'font-serif text-3xl md:text-5xl leading-tight mb-8' },
+          'A life of dedication,', h('br'),
+          h('em', { className: 'italic text-accentDeep' }, 'wisdom'), ', and family.'),
+        h('p', { className: 'text-mutedfg leading-relaxed text-lg' },
+          'Peter and Charity Ukpaka were extraordinary individuals whose lives were marked by dedication, wisdom, and an unwavering commitment to family. Their vision extended beyond their lifetime, focusing on building a foundation of prosperity and values that would benefit generations to come.'),
+        h('div', { className: 'mt-10 grid sm:grid-cols-2 gap-px bg-border border border-border' },
+          h('div', { className: 'bg-bg p-6' },
+            h('div', { className: 'eyebrow mb-3' }, 'Their Vision'),
+            h('p', { className: 'text-sm text-mutedfg leading-relaxed' }, 'To create lasting impact through thoughtful stewardship, education, and the preservation of family values across generations.')),
+          h('div', { className: 'bg-bg p-6' },
+            h('div', { className: 'eyebrow mb-3' }, 'Their Legacy'),
+            h('p', { className: 'text-sm text-mutedfg leading-relaxed' }, 'A testament to hard work, integrity, and the power of building something meaningful that transcends time and creates opportunity for others.'))),
+        h('blockquote', { className: 'mt-10 border-l-4 border-accent pl-6 font-serif text-xl md:text-2xl italic text-fg leading-snug' },
+          '“The greatest legacy one can pass on is the wisdom to build, preserve, and share with future generations.”'))));
 }
 
 const services = [
-  { n: '01', title: 'Wills & Trusts', body: 'Foundational documents — last wills, revocable living trusts, irrevocable trusts — drafted to your specific family structure, assets, and intentions.', items: ['Last Will & Testament','Revocable Living Trust','Irrevocable Trusts','Pour-over Wills'] },
-  { n: '02', title: 'Probate & Estate Administration', body: 'Steady representation through probate court, asset transfer, creditor claims, and final distributions — for executors, administrators, and beneficiaries.', items: ['Probate filings','Executor representation','Will contests','Trust administration'] },
-  { n: '03', title: 'Power of Attorney & Healthcare', body: 'The decision-making documents that travel with you in life: durable financial POAs, healthcare proxies, and living wills.', items: ['Durable Power of Attorney','Healthcare Proxy','Living Will','HIPAA authorizations'] },
-  { n: '04', title: 'Legacy & Charitable Planning', body: 'Structures that carry intent forward — charitable trusts, family foundations, succession plans for closely-held businesses.', items: ['Charitable Remainder Trusts','Donor-advised funds','Family Limited Partnerships','Business succession'] },
-  { n: '05', title: 'Guardianship & Conservatorship', body: 'Protective arrangements for minor children and adults who cannot fully manage their own affairs.', items: ['Standby guardianships','Special needs trusts','Conservatorship petitions','Annual accountings'] },
+  { n: '01', title: 'Wealth Management', body: 'Comprehensive management of family assets with focus on preservation and strategic growth.' },
+  { n: '02', title: 'Estate Planning', body: 'Thoughtful structuring and planning to ensure smooth wealth transition across generations.' },
+  { n: '03', title: 'Investment Advisory', body: 'Strategic investment guidance aligned with family values and long-term objectives.' },
+  { n: '04', title: 'Trust Administration', body: 'Professional oversight and management of family trusts and fiduciary responsibilities.' },
+  { n: '05', title: 'Legal & Tax Planning', body: 'Expert coordination of legal and tax matters to optimize family wealth structure.' },
+  { n: '06', title: 'Family Governance', body: 'Facilitating family communication and decision-making processes for unified direction.' },
 ];
 
 function Services() {
-  return h(React.Fragment, null,
-    h('section', { className: 'container-tight pt-20 md:pt-28 pb-16' },
-      h('div', { className: 'eyebrow mb-6' }, 'Practice areas'),
-      h('h1', { className: 'text-5xl md:text-7xl leading-[1.02] max-w-4xl' },
-        'Considered work,', h('br'), 'in ', h('em', { className: 'italic text-accent' }, 'five'), ' directions.'),
-      h('p', { className: 'mt-10 max-w-2xl text-lg text-mutedfg leading-relaxed' },
-        'Most of what we do begins with one of the conversations below. Many plans eventually touch several at once.')),
-    h('section', { className: 'container-tight pb-24 md:pb-32' },
-      h('div', { className: 'border-t border-border' },
-        services.map(s => h('article', { key: s.n, className: 'border-b border-border py-12 md:py-16 grid md:grid-cols-12 gap-8 group' },
-          h('div', { className: 'md:col-span-2 eyebrow' }, s.n),
-          h('div', { className: 'md:col-span-5' },
-            h('h2', { className: 'font-serif text-3xl md:text-4xl group-hover:text-accent transition-colors' }, s.title)),
-          h('div', { className: 'md:col-span-5' },
-            h('p', { className: 'text-mutedfg leading-relaxed mb-6' }, s.body),
-            h('ul', { className: 'space-y-2' },
-              s.items.map(i => h('li', { key: i, className: 'text-sm flex items-center gap-3' },
-                h('span', { className: 'h-px w-4 bg-fg/40' }), i))))))))
-  );
+  return h('section', { id: 'services', className: 'border-y border-border bg-muted/40' },
+    h('div', { className: 'container-tight py-24 md:py-32' },
+      h('div', { className: 'flex items-end justify-between mb-16 flex-wrap gap-6' },
+        h('div', null,
+          h('div', { className: 'eyebrow mb-4' }, 'What we do'),
+          h('h2', { className: 'text-4xl md:text-5xl font-serif' }, 'Our Services')),
+        h('p', { className: 'max-w-md text-mutedfg text-sm leading-relaxed' },
+          'Comprehensive family office services designed to preserve, protect, and grow the legacy established by Peter & Charity Ukpaka.')),
+      h('div', { className: 'grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border' },
+        services.map(s => h('article', { key: s.n, className: 'bg-bg p-8 md:p-10 group hover:bg-muted transition-colors' },
+          h('div', { className: 'flex items-start justify-between mb-6' },
+            h('span', { className: 'eyebrow' }, s.n),
+            h('span', { className: 'text-accentDeep group-hover:text-accent transition-colors text-lg' }, '↗')),
+          h('h3', { className: 'font-serif text-2xl mb-3' }, s.title),
+          h('p', { className: 'text-mutedfg leading-relaxed text-sm' }, s.body))))));
 }
 
 function Contact() {
@@ -260,60 +190,67 @@ function Contact() {
   const onSubmit = (e) => {
     e.preventDefault();
     setSending(true);
-    setTimeout(() => { setSending(false); setDone(true); e.target.reset(); setTimeout(() => setDone(false), 3500); }, 700);
+    setTimeout(() => { setSending(false); setDone(true); e.target.reset(); setTimeout(() => setDone(false), 4000); }, 700);
   };
-  const Field = ({ label, name, type = 'text', required }) =>
+  const Field = ({ label, name, type = 'text', required, placeholder }) =>
     h('div', null,
       h('label', { className: 'eyebrow block mb-3', htmlFor: name }, label),
-      h('input', { id: name, name, type, required, className: 'w-full bg-transparent border-b border-border py-3 text-base focus:outline-none focus:border-fg' }));
+      h('input', { id: name, name, type, required, placeholder, className: 'w-full bg-transparent border-b border-border py-3 text-base focus:outline-none focus:border-accentDeep' }));
 
-  return h('section', { className: 'container-tight pt-20 md:pt-28 pb-24 md:pb-32' },
+  return h('section', { id: 'contact', className: 'container-tight pt-24 md:pt-32 pb-24 md:pb-32' },
+    h('div', { className: 'mb-16' },
+      h('div', { className: 'eyebrow mb-6' }, 'Contact'),
+      h('h2', { className: 'text-5xl md:text-6xl font-serif leading-[1.02] max-w-3xl' },
+        'Get In ', h('em', { className: 'italic text-accentDeep' }, 'Touch'), '.'),
+      h('p', { className: 'mt-6 max-w-2xl text-mutedfg leading-relaxed' },
+        'We welcome inquiries and discussions regarding our services. Please reach out and our team will respond promptly.')),
     h('div', { className: 'grid md:grid-cols-12 gap-12' },
       h('div', { className: 'md:col-span-5' },
-        h('div', { className: 'eyebrow mb-6' }, 'Contact'),
-        h('h1', { className: 'text-5xl md:text-6xl leading-[1.02]' },
-          'Begin a', h('br'), h('em', { className: 'italic text-accent' }, 'conversation'), '.'),
-        h('p', { className: 'mt-8 text-mutedfg leading-relaxed' },
-          'Initial consultations are unhurried, confidential, and at no cost. Tell us a little about what you are considering, and we will respond within one business day.'),
-        h('div', { className: 'mt-12 space-y-6 text-sm' },
-          h('div', null, h('div', { className: 'eyebrow mb-2' }, 'Office'), h('p', null, '8A Elsie Femi Pearson', h('br'), 'Victoria Island, Lagos')),
-          h('div', null, h('div', { className: 'eyebrow mb-2' }, 'Direct'), h('p', null, '+234 (0) 800 000 0000', h('br'), 'hello@estateofpc.com')),
-          h('div', null, h('div', { className: 'eyebrow mb-2' }, 'Hours'), h('p', null, 'Monday – Friday, 9:00 – 5:30', h('br'), 'Evenings by appointment')))),
+        h('h3', { className: 'font-serif text-2xl mb-8' }, 'Contact Information'),
+        h('div', { className: 'space-y-6 text-sm' },
+          h('div', null,
+            h('div', { className: 'eyebrow mb-2' }, 'Email'),
+            h('p', { className: 'text-base' }, 'contact@estateofpc.com')),
+          h('div', null,
+            h('div', { className: 'eyebrow mb-2' }, 'Phone'),
+            h('p', { className: 'text-base' }, '+1 (555) 123-4567')),
+          h('div', null,
+            h('div', { className: 'eyebrow mb-2' }, 'Location'),
+            h('p', { className: 'text-base' }, 'Confidential'))),
+        h('p', { className: 'mt-10 text-sm text-mutedfg leading-relaxed border-l-2 border-accent pl-4' },
+          'For confidential matters or detailed inquiries, please contact us directly. All communications are treated with the utmost discretion and professionalism.')),
       h('form', { onSubmit, className: 'md:col-span-7 md:pl-12 md:border-l border-border space-y-8' },
-        h('div', { className: 'grid md:grid-cols-2 gap-8' },
-          h(Field, { label: 'First name', name: 'first', required: true }),
-          h(Field, { label: 'Last name', name: 'last', required: true })),
-        h('div', { className: 'grid md:grid-cols-2 gap-8' },
-          h(Field, { label: 'Email', name: 'email', type: 'email', required: true }),
-          h(Field, { label: 'Phone', name: 'phone', type: 'tel' })),
+        h(Field, { label: 'Name', name: 'name', required: true, placeholder: 'Your name' }),
+        h(Field, { label: 'Email', name: 'email', type: 'email', required: true, placeholder: 'your@email.com' }),
         h('div', null,
-          h('label', { className: 'eyebrow block mb-3' }, 'What brings you in'),
-          h('select', { name: 'topic', defaultValue: '', className: 'w-full bg-transparent border-b border-border py-3 text-base focus:outline-none focus:border-fg' },
-            h('option', { value: '', disabled: true }, 'Select a topic'),
-            ['Wills & Trusts','Probate','Power of Attorney','Legacy / Charitable','Something else'].map(o => h('option', { key: o }, o)))),
-        h('div', null,
-          h('label', { className: 'eyebrow block mb-3' }, 'Briefly'),
-          h('textarea', { name: 'message', rows: 5, required: true, placeholder: 'A sentence or two is plenty.', className: 'w-full bg-transparent border-b border-border py-3 text-base focus:outline-none focus:border-fg resize-none' })),
-        h('button', { type: 'submit', disabled: sending, className: 'inline-flex items-center gap-2 bg-fg text-bg px-6 py-3 text-sm hover:bg-accent transition-colors disabled:opacity-60' },
-          sending ? 'Sending…' : 'Send message', ' ↗'),
-        done && h('p', { className: 'text-sm text-accent' }, 'Message received. We will be in touch within one business day.'))));
+          h('label', { className: 'eyebrow block mb-3', htmlFor: 'message' }, 'Message'),
+          h('textarea', { id: 'message', name: 'message', rows: 5, required: true, placeholder: 'How can we assist you?', className: 'w-full bg-transparent border-b border-border py-3 text-base focus:outline-none focus:border-accentDeep resize-none' })),
+        h('button', { type: 'submit', disabled: sending, className: 'inline-flex items-center gap-2 bg-accent text-fg px-6 py-3 text-sm font-medium hover:bg-accentDeep hover:text-bg transition-colors disabled:opacity-60' },
+          sending ? 'Sending…' : 'Send Message', ' ↗'),
+        done && h('p', { className: 'text-sm text-accentDeep' }, 'Message received. We will be in touch shortly.'))));
+}
+
+function Footer() {
+  return h('footer', { className: 'border-t border-border bg-muted/60' },
+    h('div', { className: 'container-tight py-12 grid gap-8 md:grid-cols-2 items-start' },
+      h('div', null,
+        h('div', { className: 'font-serif text-2xl' }, 'Estateof', h('span', { className: 'text-accentDeep font-medium' }, 'P&C')),
+        h('p', { className: 'mt-3 text-sm text-mutedfg max-w-sm leading-relaxed' },
+          'Honoring the legacy of Peter & Charity Ukpaka through dedicated family office services.')),
+      h('div', { className: 'md:text-right text-xs text-mutedfg' },
+        h('p', null, `© ${new Date().getFullYear()} EstateofP&C Family Office. All rights reserved.`))));
 }
 
 function App() {
-  return h(HashRouter, null,
-    h(Layout, null,
-      h(Routes, null,
-        h(Route, { path: '/', element: h(Home) }),
-        h(Route, { path: '/about', element: h(About) }),
-        h(Route, { path: '/services', element: h(Services) }),
-        h(Route, { path: '/contact', element: h(Contact) }),
-        h(Route, { path: '*', element: h('div', { className: 'container-tight py-32 text-center' }, h('h1', { className: 'text-5xl' }, '404'), h('p', { className: 'mt-4 text-mutedfg' }, 'Page not found.')) })
-      )
-    )
-  );
+  return h('div', { className: 'min-h-screen flex flex-col' },
+    h(Header),
+    h('main', { className: 'flex-1' },
+      h(Hero), h(About), h(Legacy), h(Services), h(Contact)),
+    h(Footer));
 }
 
 createRoot(document.getElementById('root')).render(h(App));
 </script>
 </body>
 </html>
+
